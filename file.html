@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body{font-family:sans-serif;padding:12px;max-width:400px}
+  .lang{display:flex;justify-content:space-between;align-items:center;
+        padding:8px;border:1px solid #ddd;border-radius:6px;margin:6px 0}
+  button{padding:5px 14px;background:#4a90d9;color:#fff;border:none;
+         border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<h2>Vote: Best Programming Language</h2>
+<div id="app"></div><div id="res"></div>
+<script>
+const langs = ['JavaScript','Python','Java','ReactJS','C++'];
+const votes = [0,0,0,0,0];
+function render(){
+  document.getElementById('app').innerHTML = langs.map((l,i)=>
+    `<div class="lang"><span>${l} <b>(${votes[i]})</b></span>
+     <button onclick="vote(${i})">Vote</button></div>`).join('');
+  const total = votes.reduce((a,b)=>a+b,0);
+  document.getElementById('res').innerHTML = total
+    ? `<b>Total: ${total}</b><br>`+langs.map((l,i)=>`${l}: ${((votes[i]/total)*100).toFixed(1)}%`).join(' | '):'';
+}
+function vote(i){ votes[i]++; render(); }
+render();
+</script>
+</body>
+</html>
